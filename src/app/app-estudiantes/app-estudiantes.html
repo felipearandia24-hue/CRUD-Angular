@@ -1,0 +1,40 @@
+<h2>Gestión de Estudiantes</h2>
+
+<form (ngSubmit)="guardarEstudiante()">
+
+    <input [(ngModel)]="estudiante.nombre" name="nombre" placeholder="Nombre">
+
+    <input [(ngModel)]="estudiante.correo" name="correo" placeholder="Correo">
+
+    <input [(ngModel)]="estudiante.curso" name="curso" placeholder="Curso">
+
+    <button (click)="recargarPagina()" type="submit" [disabled]="cargando">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+</form>
+
+<hr>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Curso</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let e of estudiantes">
+            <td> {{ e.nombre }} </td>
+            <td> {{ e.correo }} </td>
+            <td> {{ e.curso }} </td>
+            <td>
+                <button type="button" [disabled]="cargando" (click)="editarEstudiante(e)">Editar</button>
+                <button type="button" [disabled]="cargando" (click)="eliminarEstudiante(e._id); recargarPagina()">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
