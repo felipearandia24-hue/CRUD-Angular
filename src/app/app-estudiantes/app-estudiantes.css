@@ -27,7 +27,7 @@ form input {
 }
 
 form input:focus {
-  border-color: #007bff;
+  border-color: #00ff99e0;
   box-shadow: 0px 0px 4px rgba(0,123,255,0.4);
 }
 
